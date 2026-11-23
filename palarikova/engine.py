@@ -374,7 +374,7 @@ def para(c, x, y, s, width, size=6, lead=None, font="F", col=None):
     return y
 
 
-def frame(c, title, sub, sheet, n, total, scale="1:100 (A3)", date="14. 11. 2026"):
+def frame(c, title, sub, sheet, n, total, scale="1:100 (A3)", date="23. 11. 2026"):
     c.setStrokeColor(C["ink"])
     c.setLineWidth(0.6)
     c.rect(8 * MM, 8 * MM, PW - 16 * MM, PH - 16 * MM)

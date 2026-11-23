@@ -4,7 +4,7 @@ Súradnice v metroch: x = pozdĺž domu (0 = JZ štít), y = 0 fasáda k parkovi
 import sys
 from engine import *
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "BD_Palarikova_variant_C_rev3_2026-11-14.pdf"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "BD_Palarikova_variant_C_rev4_2026-11-23.pdf"
 SUB = "18 bytov: 1.NP 5 + 2.NP 5 + 3.NP 6 + ustúpené 4.NP 2 · výťah 1.PP–4.NP · nebytový priestor (1-izb.) v 1.PP · fasáda 1.–3.NP bez zmeny"
 TOTAL = 9
 ZAST = 467.0  # zastavaná plocha podľa PD
@@ -388,13 +388,13 @@ def typical(p, floor, south="off", b02="off", north="b06", ids=None):
 def plan_pp(p):
     S = p.struct
     S += [r(0, 6.376, 2.4, 6.776), r(3.9, 6.376, 6.95, 6.776), r(9.49, 6.376, 14.265, 6.776),
-          r(15.765, 6.376, 20.265, 6.776), r(21.765, 6.376, 24.745, 6.776), r(26.245, 6.376, 29.249, 6.776),
+          r(15.765, 6.376, 20.265, 6.776), r(21.765, 6.376, 24.745, 6.776), r(26.245, 6.376, 27.4, 6.776), r(28.4, 6.376, 29.249, 6.776),
           r(30.749, 6.376, 33.2, 6.776),
           r(0, 6.376, 0.4, 13.22), r(32.8, 6.376, 33.2, 13.22),
           r(0, 12.82, 6.1, 13.22), r(5.7, 12.82, 6.1, 15.048), r(5.7, 14.648, 27.3, 15.048),
           r(26.9, 12.82, 27.3, 15.048), r(26.9, 12.82, 33.2, 13.22),
           r(5.9, 6.776, 6.1, 12.82), r(7.5, 9.676, 12.1, 9.876), r(8.9, 9.876, 9.1, 14.648),
-          r(11.9, 6.776, 12.1, 14.648), r(12.1, 8.276, 26.9, 8.476), r(17.9, 8.476, 18.1, 14.648),
+          r(11.9, 6.776, 12.1, 14.648), r(17.9, 8.476, 18.1, 14.648),
           r(23.9, 8.476, 24.1, 14.648), r(26.9, 6.776, 27.1, 12.82)]
     p.part += [r(7.4, 9.876, 7.5, 13.2)]
     for x in (0.15, 5.9, 11.9, 17.9, 23.9, 26.9, 32.75):
@@ -407,17 +407,17 @@ def plan_pp(p):
                 (r(11.9, 6.85, 12.1, 7.75), "t", 1),
                 (r(7.55, 9.676, 8.4, 9.876), "l", 1),
                 (r(11.0, 9.676, 11.85, 9.876), "r", 1),
-                (r(12.15, 8.276, 13.05, 8.476), "l", 1), (r(18.15, 8.276, 19.05, 8.476), "l", 1),
-                (r(24.15, 8.276, 25.05, 8.476), "l", 1), (r(26.9, 6.85, 27.1, 7.75), "t", 1)]
+                (r(27.4, 6.376, 28.4, 6.776), "l", 1)]             # kotolňa – samostatný vstup zvonku
     lift(p, pp=True)
     p.common += [("104 Vestibul", [r(7.5, 6.776, 11.9, 8.274), r(6.1, 6.776, 7.5, 8.476), r(7.5, 8.274, 8.9, 9.676),
                                     r(10.9, 8.274, 11.9, 9.676)]),
                  ("102 Pod schod.", [r(7.5, 9.876, 8.9, 14.648)]),
                  ("103 Kočíky / bicykle", [r(9.1, 10.424, 11.9, 14.648), r(10.9, 9.876, 11.9, 10.424)]),
-                 ("105 Chodba", [r(12.1, 6.776, 26.9, 8.276)]),
-                 ("106 Kobky 1", [r(12.1, 8.476, 17.9, 14.648)]), ("107 Kobky 2", [r(18.1, 8.476, 23.9, 14.648)]),
-                 ("108 Rezerva / upratovanie", [r(24.1, 8.476, 26.9, 14.648)]),
-                 ("109 Technika", [r(27.1, 6.776, 32.8, 12.82)])]
+                 ("109 Kotolňa / technika", [r(27.1, 6.776, 32.8, 12.82)])]
+    p.fills.append(([r(12.1, 6.776, 26.9, 14.648)], C["common"]))
+    p.new.append(r(26.9, 6.85, 27.1, 7.75))            # zamurované dvere z chodby do kotolne
+    for x in (15.0, 21.0):
+        p.new.append(r(x - 0.15, 8.226, x + 0.15, 8.526))   # stĺpy pod prievlakom namiesto steny chodby
     p.fills.append(([r(6.1, 8.476, 7.4, 14.648)], C["common"]))
 
     def st(p, c):
@@ -429,6 +429,24 @@ def plan_pp(p):
         p.text(c, 9.6, 5.6, "HLAVNÝ VSTUP", 5.5, bold=True)
         p.text(c, 9.6, 5.9, "z parkoviska −2,800", 4.4)
         p.rect(c, r(0, 7.3, 0.4, 8.3), fill=C["new"])
+        # ---- kobky: jedna miestnosť, jeden vstup z vestibulu, 30 kobiek ----
+        n = 0
+        rows = [(12.1, 14.4, 14.4, 15.6), (15.6, 17.9, 14.4, 15.6), (18.1, 20.4, 20.4, 21.6), (21.6, 23.9, 20.4, 21.6),
+                (25.3, 26.9, 24.1, 25.3)]
+        h = (14.648 - 8.376) / 6
+        for xa, xb, aa, ab in rows:
+            for i in range(6):
+                n += 1
+                y1 = 8.376 + i * h
+                p.rect(c, r(xa, y1, xb, y1 + h), fill=HexColor("#dfe6ee"), stroke=C["ink"], lw=0.35)
+                dx = xb if abs(xb - aa) < 0.01 else xa      # strana k uličke
+                p.line(c, dx, y1 + 0.12, dx, y1 + 0.92, white, 1.2)
+                p.text(c, (xa + xb) / 2, y1 + h / 2 + 0.08, f"K{n}", 4.4, bold=True)
+        p.line(c, 12.1, 8.376, 26.9, 8.376, C["new"], 0.7, [3, 2])
+        p.text(c, 19.5, 7.45, "106 KOBKY – jedna miestnosť, jeden vstup, 30 kobiek", 5, bold=True)
+        p.text(c, 19.5, 7.75, "hlavná ulička 1,6 m pri oknách · priečne uličky 1,2 m · prievlak na stĺpoch namiesto steny chodby", 4.2)
+        p.text(c, 27.9, 5.9, "vstup do kotolne", 4.4, bold=True)
+        p.text(c, 27.9, 6.15, "zvonku od parkoviska", 4)
         p.text(c, -0.15, 7.75, "dvere z PD zrušené", 4, col=C["new"], align="r")
         p.text(c, -0.15, 8.0, "(zamurované)", 4, col=C["new"], align="r")
     p.extra.append(st)
@@ -812,7 +830,7 @@ def section(c, x0, y0, s=5.0):
 
 
 def sheet_summary(c, floors, f4, fpp):
-    frame(c, "VARIANT C (rev. 3) · SÚHRN", SUB, "Súhrn, bilancia, porovnanie 4.NP", 1, TOTAL, scale="rez 1:200")
+    frame(c, "VARIANT C (rev. 4) · SÚHRN", SUB, "Súhrn, bilancia, porovnanie 4.NP", 1, TOTAL, scale="rez 1:200")
     allf = [f for F in floors for f in F]
     rows = []
     for i, F in enumerate(floors):
@@ -871,7 +889,7 @@ def sheet_summary(c, floors, f4, fpp):
         "1.NP a 2.NP: byty B04 a B05 sú zväčšené o polovicu štítového bytu B06 → dva 3-izbové (84 a 83 m²). Tým ubudnú 2 byty a počet ostáva 18.",
         "Na pôdorysoch má každý deliteľný byt vlastnú farbu: svetlý odtieň ostáva pôvodným bytom, sýty odtieň je jednotka, ktorá sa odčlení.",
         "Rozdelenie = zamurovať jeden dverný otvor, otvoriť pripravený 2. vstup a doplniť kuchynskú linku na pripravené rozvody.",
-        "1.PP: miestnosť Domovník ako 1-izbový byt, vstup len zvnútra z vestibulu; vonkajšie dvere v štíte z PD zrušené.",
+        "1.PP: Domovník ako 1-izbový byt (vstup len z vestibulu); kotolňa so samostatným vstupom zvonku; kobky v jednej miestnosti s jedným vstupom bez dlhej chodby (30 ks).",
     ], width=97, size=5.6)
     notes(c, 308, yy - 2, "NA OVERENIE S PROJEKTANTOM", [
         "Územný plán: definícia ustúpeného podlažia (50 % z ktorej plochy, či musí byť odstup od uličnej fasády) a max. výška – atika stúpne z +10,575 na cca +12,45.",
@@ -908,11 +926,11 @@ def main():
                 ("fill", "new", "Nové konštrukcie (výťah, priečky, zamurované dvere)"),
                 ("fill", "nb", "Nebytový priestor rozkreslený ako 1-izbový byt"),
                 ("fill", "common", "Spoločné priestory"), ("fill", "park", "Kryté parkovanie pod domom")],
-               ["NP0.01 vznikne z miestnosti 1.01 Domovník: obytná izba s kuchynským kútom, kúpeľňa s WC, predsieň.",
-                "Vstup je len zvnútra – z vestibulu pôvodnými dverami D32. Vonkajšie dvere v štíte (PD D31) sú zrušené a zamurované.",
-                "Kuchynská linka pod pôvodným oknom k parkovaniu, posteľ čelom k stene v zadnej časti.",
-                "Výťah má stanicu vo vestibule oproti hlavnému vstupu. Dvere do miestnosti 103 sú posunuté vedľa šachty.",
-                "Domovník / upratovanie sa presúva do 108 Rezerva."], "JEDNOTKA – 1.PP")
+               ["NP0.01 (bývalý Domovník): 1-izbový byt, vstup len z vestibulu; vonkajšie dvere v štíte zrušené a zamurované.",
+                "Kotolňa / technika je samostatná: nové dvere zvonku od parkoviska (krytý chodník pri fasáde), dvere z chodby zamurované.",
+                "Kobky: dlhá chodba aj priečky zrušené – jedna miestnosť 116 m² s jediným vstupom z vestibulu, 30 kobiek (24 ks 2,4 m² + 6 ks 1,7 m²), uličky 1,6 a 1,2 m.",
+                "Nosné priečne steny ostávajú; stenu chodby nahrádza prievlak na stĺpoch – overiť statikom.",
+                "Výťah vo vestibule oproti hlavnému vstupu. Upratovacia miestnosť pod schodiskom (102)."], "JEDNOTKA – 1.PP")
     note_m = ["Do povolenia 5 bytov. Každý deliteľný byt má vlastnú farbu – svetlý odtieň ostáva bytom, sýty odtieň je jednotka, ktorá sa neskôr odčlení (so štítkom a plochou).",
               "B{0}.04 (modrý) a B{0}.05 (ružový) = byt B04 / B05 z PD + polovica štítového bytu B06, prepojené jedným dverným otvorom v nosnej stene.",
               "Rozdelenie: zamuruje sa prepojovací otvor na fialovej čiare, otvorí sa pripravený 2. vstup zo zádveria a doplní kuchynská linka.",
