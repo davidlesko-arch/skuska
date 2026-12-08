@@ -381,6 +381,7 @@ function furnish(G, M, item, y, ctx = {}) {
       break; }
     case 'island': { const W = w || 1.8, D = d || .9; B(-W / 2 + .05, W / 2 - .05, 0, .86, -D / 2 + .05, D / 2 - .15, a.dark ? M.kitchenDark : M.kitchen); B(-W / 2, W / 2, .86, .9, -D / 2, D / 2, M.counter);
       cyl(g, -W / 4, .9, .93, 0, .16, M.oak, 20); vase(g, M, W / 4, .9, 0, .9); if (hang) { pendant(g, M, -W / 4, 0, H, 1.65, .13); pendant(g, M, W / 4, 0, H, 1.65, .13); }
+      for (let i = 0, n = a.stools || 0; i < n; i++) { const sx = -W / 2 + W * (i + .5) / n; cyl(g, sx, .62, .67, D / 2 + .22, .17, M.oak, 18); cyl(g, sx, .02, .62, D / 2 + .22, .02, M.black, 8); cyl(g, sx, 0, .02, D / 2 + .22, .16, M.black, 18); cyl(g, sx, .22, .235, D / 2 + .22, .12, M.black, 14); }
       break; }
     case 'wc': { B(-.18, .18, 0, .4, -.28, .25, M.ceramic); B(-.2, .2, .4, .43, -.28, .27, M.ceramic); B(-.2, .2, .4, .95, -.36, -.26, M.ceramic); B(-.1, .1, .98, 1.08, -.36, -.345, M.chrome); break; }
     case 'basin': { const W = w || .8; B(-W / 2, W / 2, .45, .82, -.24, .22, M.oak); B(-W / 2 - .01, W / 2 + .01, .82, .88, -.25, .24, M.ceramic); cyl(g, 0, .88, 1.05, -.17, .014, M.black, 8);
@@ -405,6 +406,31 @@ function furnish(G, M, item, y, ctx = {}) {
       break; }
     case 'plant': { const s = a.s || 1; cyl(g, 0, 0, .38 * s, 0, .15 * s, M.potWarm, 16, .19 * s); cyl(g, 0, .38 * s, .75 * s, 0, .015 * s, M.trunk, 6);
       for (const [dx, dy, dz, r] of [[0, .95, 0, .3], [.18, .78, .1, .2], [-.16, .82, -.12, .22], [.05, 1.22, -.08, .2], [-.1, 1.08, .14, .17]]) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 1), dy > 1 ? M.plant2 : M.plant); p.position.set(dx * s, dy * s, dz * s); p.scale.y = 1.25; p.castShadow = true; g.add(p); }
+      break; }
+    case 'floorlamp': { cyl(g, 0, 0, .025, 0, .15, M.black, 20); const c = cyl(g, 0, .025, 1.42, 0, .012, M.black, 6); c.castShadow = false; const sh = cyl(g, 0, 1.38, 1.68, 0, .2, M.shade, 20, .14); sh.castShadow = false; break; }
+    case 'art': { const W = w || 1.0, Hh = a.h || .7, y0 = a.y ?? 1.3; framed(g, M, -W / 2, W / 2, y0, y0 + Hh, 0, a.k || 0); break; }
+    case 'mirror': { const W = w || .6, Hh = a.h || 1.7; B(-W / 2, W / 2, .15, .15 + Hh, 0, .02, M.black, { cast: false }); const m = new THREE.Mesh(new THREE.PlaneGeometry(W - .05, Hh - .05), M.mirror); m.position.set(0, .15 + Hh / 2, .022); g.add(m); break; }
+    case 'console': { const W = w || 1.0; B(-W / 2, W / 2, .78, .82, 0, .3, M.oak); B(-W / 2, W / 2, .3, .33, .02, .28, M.oak);
+      for (const sx of [-1, 1]) B(sx * (W / 2 - .03) - .015, sx * (W / 2 - .03) + .015, 0, .78, .02, .28, M.black);
+      tableLamp(g, M, -W / 2 + .18, .82, .15); vase(g, M, W / 2 - .2, .82, .15, .8); books(g, M, 0, .33, .15, .1);
+      if (hang) { for (const [rr, zz, m] of [[.33, .012, M.black], [.3, .016, M.mirror]]) { const c = new THREE.Mesh(new THREE.CircleGeometry(rr, 40), m); c.position.set(0, 1.5, zz); g.add(c); } }
+      break; }
+    case 'bench': { const W = w || 1.1; B(-W / 2, W / 2, .4, .45, 0, .36, M.oak); for (const sx of [-1, 1]) B(sx * (W / 2 - .04) - .02, sx * (W / 2 - .04) + .02, 0, .4, .02, .34, M.oak);
+      B(-W / 2 + .03, W / 2 - .03, .45, .51, .02, .34, M.fabric2); cushion(g, M.accent, -W / 4, .5, .12, .32, .1, -.2);
+      if (hang) { B(-W / 2, W / 2, 1.1, 1.85, 0, .02, M.accentWall); for (let i = 0; i < 3; i++) { const hx = -W / 2 + W * (i + .5) / 3; B(hx - .015, hx + .015, 1.65, 1.68, .02, .09, M.brass); }
+        B(-W / 2 + .1, -W / 2 + .1 + W / 3.4, 1.0, 1.66, .03, .1, M.fabric); B(W / 2 - .12 - W / 4, W / 2 - .12, 1.15, 1.66, .03, .09, M.accent2); }
+      break; }
+    case 'towel': { const W = w || .5; for (const sx of [-1, 1]) B(sx * W / 2 - .012, sx * W / 2 + .012, .6, 1.6, .03, .054, M.black, { cast: false });
+      for (let i = 0; i < 6; i++) B(-W / 2, W / 2, .66 + i * .17, .68 + i * .17, .03, .054, M.black, { cast: false });
+      B(-W / 2 + .05, W / 2 - .05, .95, 1.36, .05, .075, M.accent2, { cast: false }); break; }
+    case 'outdoor': { const n = a.n || 4, r = n > 2 ? .5 : .33; cyl(g, 0, .7, .73, 0, r, M.dark, 28); cyl(g, 0, 0, .7, 0, .035, M.black, 8); cyl(g, 0, 0, .02, 0, r * .6, M.black, 20);
+      for (let i = 0; i < n; i++) { const an = i / n * Math.PI * 2 + Math.PI / 2, c = new THREE.Group(); c.position.set(Math.sin(an) * (r + .3), 0, Math.cos(an) * (r + .3)); c.rotation.y = an; g.add(c);
+        box(c, -.22, .22, .4, .44, -.22, .22, M.dark); box(c, -.22, .22, .44, .82, .18, .22, M.dark); box(c, -.2, .2, .44, .48, -.2, .18, M.fabric2);
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(c, sx * .19 - .015, sx * .19 + .015, 0, .4, sz * .19 - .015, sz * .19 + .015, M.black); }
+      cyl(g, 0, .73, .85, 0, .07, M.potWarm, 12, .09); const p = new THREE.Mesh(new THREE.IcosahedronGeometry(.13, 1), M.plant2); p.position.y = .95; g.add(p);
+      break; }
+    case 'planter': { const W = w || 1.4; B(-W / 2, W / 2, 0, .45, 0, .32, M.dark); B(-W / 2 + .03, W / 2 - .03, .44, .46, .03, .29, M.trunk);
+      for (let i = 0, n = Math.round(W / .3); i < n; i++) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(.17 + (i % 3) * .03, 1), i % 2 ? M.plant : M.plant2); p.position.set(-W / 2 + W * (i + .5) / n, .6 + (i % 2) * .08, .16); p.scale.y = 1.3; p.castShadow = true; g.add(p); }
       break; }
     case 'lounge': { // záhradné sedenie
       B(-.9, .9, 0, .35, -.4, .4, M.dark); B(-.9, .9, .35, .45, -.38, .4, M.linen); B(-.9, .9, .35, .75, -.4, -.28, M.dark); B(-.3, .3, 0, .3, .75, 1.25, M.dark);
@@ -473,6 +499,10 @@ function build(D) {
     slab(body, outline, F.voids, F.y - .012, F.slabT ?? .28, M.ceiling);
     for (const r of F.rooms) for (const q of (r.rects || [r.rect])) box(body, q[0], q[2], F.y - .012, F.y + .008, q[1], q[3], M[r.floor || 'wood'], { walk: true, cast: false });
     for (const w of F.walls) buildWall(body, M, w, F.y, F.h);
+    for (const r of F.rooms) for (const ac of (typeof r.accent === 'string' ? [...r.accent].map(c => [c]) : r.accent || [])) { // farebná akcentová stena
+      const q = r.rects ? r.rects[0] : r.rect, [sd, f0, f1] = ac, t = .012, y0 = F.y + .008, y1 = F.y + (ac[3] || F.h) - .01, o = { cast: false };
+      if (sd === 'n') box(body, f0 ?? q[0], f1 ?? q[2], y0, y1, q[1], q[1] + t, M.accentWall, o); else if (sd === 's') box(body, f0 ?? q[0], f1 ?? q[2], y0, y1, q[3] - t, q[3], M.accentWall, o);
+      else if (sd === 'w') box(body, q[0], q[0] + t, y0, y1, f0 ?? q[1], f1 ?? q[3], M.accentWall, o); else box(body, q[2] - t, q[2], y0, y1, f0 ?? q[1], f1 ?? q[3], M.accentWall, o); }
     for (const it of F.furniture || []) furnish(body, M, it, F.y + .008, { H: F.h, hang: F.hang !== false });
     for (const s of F.stairs || []) for (let k = 0; k < s.n; k++) {
       const yt = F.y + (s.i0 + k + 1) * s.rise, a0 = k * s.tread, a1 = (k + 1) * s.tread, hw = s.w / 2;

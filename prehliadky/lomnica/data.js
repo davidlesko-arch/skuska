@@ -35,9 +35,9 @@ const walls1 = [
 const apt1 = (dx, n, mid) => [
   { id: n + 'bath', name: 'Kúpeľňa', floor: 'tile', rect: [.4 + dx, .4, 2.035 + dx, ZM0] },
   { id: n + 'hall', name: 'Chodba', floor: 'tile', rect: [2.15 + dx, .4, 3.65 + dx, ZM0] },
-  ...(mid ? [] : [{ id: n + 'room', name: 'Izba', area: 9.93, rect: [3.765 + dx, .4, 6.8 + dx, ZM0] }]),
-  { id: n + 'liv', name: 'Obývačka s kuchyňou', area: mid ? 31.03 : 31.53, rects: [[.4 + dx, ZM1, 3.785 + dx, Dp - E], [3.785 + dx, ZM1, 6.8 + dx, 6.885]], lx: 2.1 + dx, lz: 7.6 },
-  { id: n + 'bed', name: 'Spálňa', area: 10.44, rect: [3.9 + dx, 7.0, 6.8 + dx, Dp - E] },
+  ...(mid ? [] : [{ id: n + 'room', name: 'Izba', area: 9.93, accent: 'e', rect: [3.765 + dx, .4, 6.8 + dx, ZM0] }]),
+  { id: n + 'liv', name: 'Obývačka s kuchyňou', area: mid ? 31.03 : 31.53, accent: [['w', 7.0, Dp - E]], rects: [[.4 + dx, ZM1, 3.785 + dx, Dp - E], [3.785 + dx, ZM1, 6.8 + dx, 6.885]], lx: 2.1 + dx, lz: 7.6 },
+  { id: n + 'bed', name: 'Spálňa', area: 10.44, accent: 'e', rect: [3.9 + dx, 7.0, 6.8 + dx, Dp - E] },
 ];
 const furn1 = (dx, mid) => [
   ['wc', 1.5 + dx, .78, 0], ['basin', .68 + dx, 1.7, 3], ['shower', .87 + dx, 3.2, 2, { w: .9, d: .9 }], ['washer', 1.72 + dx, 3.35, 2],
@@ -46,7 +46,9 @@ const furn1 = (dx, mid) => [
   ['dining', 2.1 + dx, 5.35, 0, { n: 6 }], ['rug', 2.0 + dx, 8.7, 1, { w: 2.6, d: 2.2 }],
   ['sofa', .9 + dx, 8.7, 3, { w: 2.3 }], ['coffee', 2.15 + dx, 8.7, 1], ['tv', 3.58 + dx, 9.3, 1, { w: 1.6 }], ['plant', .75 + dx, 10.25, 0],
   ['kitchen', 5.25 + dx, 4.23, 0, { w: 2.9, hob: -.5, dark: 1 }], ['kitchen', 6.49 + dx, 5.75, 1, { w: 1.7, sink: .1, upper: false, dark: 1 }], ['kitchen', 4.9 + dx, 6.57, 2, { w: .62, fridge: 0, upper: false, dark: 1 }],
-  ['bed', 5.72 + dx, 9.0, 1, { w: 1.6, d: 2.0 }], ['wardrobe', 5.4 + dx, 7.3, 0, { w: 2.6 }],
+  ['bed', 5.72 + dx, 9.0, 1, { w: 1.6, d: 2.0 }], ['wardrobe', 5.4 + dx, 7.3, 0, { w: 2.6 }], ['plant', 4.2 + dx, 10.3, 0, { s: .8 }],
+  ['floorlamp', .75 + dx, 7.25, 0], ['art', .425 + dx, 8.7, 3, { w: 1.5, h: .75, y: 1.3, k: 2 }], ['mirror', 3.64 + dx, 1.35, 1], ['towel', 2.02 + dx, 1.7, 1],
+  ...(mid ? [] : [['desk', 4.45 + dx, .72, 0]]),
 ];
 const R = 3.0 / 18; // výška stupňa
 const stairs = [
@@ -77,18 +79,18 @@ const walls2 = [
   V(E, ZM0, 15.735, .115),
 ];
 const rooms2 = [
-  { id: 'b4bed', name: 'Spálňa', area: 17.30, rect: [.4, .4, 5.685, ZM0] },
+  { id: 'b4bed', name: 'Spálňa', area: 17.30, accent: 'n', rect: [.4, .4, 5.685, ZM0] },
   { id: 'b4wc', name: 'WC', area: 1.79, floor: 'tile', rect: [5.8, .4, 6.8, 2.06] },
   { id: 'b4bath', name: 'Kúpeľňa', area: 5.28, floor: 'tile', rect: [6.915, .4, 10.3, 2.06] },
   { id: 'b4hall', name: 'Chodba', area: 6.75, floor: 'tile', rect: [5.8, 2.175, 10.3, ZM0] },
   { id: 'b4liv', name: 'Obývačka s kuchyňou', area: 42.73, rect: [.4, ZM1, 6.8, Dp - E] },
-  { id: 'b5liv', name: 'Obývačka s kuchyňou', area: 21.70, rect: [7.05, ZM1, 10.3, Dp - E] },
+  { id: 'b5liv', name: 'Obývačka s kuchyňou', area: 21.70, accent: [['e', 7.4, Dp - E]], rect: [7.05, ZM1, 10.3, Dp - E] },
   { id: 'b5hall', name: 'Predsieň', area: 2.49, floor: 'tile', rect: [10.55, 6.15, 11.75, 7.45] },
   { id: 'b5bath', name: 'Kúpeľňa', area: 3.36, floor: 'tile', rect: [11.865, 6.15, 13.45, 7.45] },
-  { id: 'b5bed', name: 'Spálňa', area: 8.73, rect: [10.55, 7.565, 13.45, Dp - E] },
+  { id: 'b5bed', name: 'Spálňa', area: 8.73, accent: 'e', rect: [10.55, 7.565, 13.45, Dp - E] },
   { id: 'st2', name: 'Schodisko', floor: 'tile', rects: [[10.55, .4, 11.45, ZM1], [10.55, ZM0, 13.45, 5.9]], lx: 11.0, lz: 4.8 },
   { id: 'b6bath', name: 'Kúpeľňa', area: 6.66, floor: 'tile', rect: [13.7, .4, 15.735, ZM0] },
-  { id: 'b6bed', name: 'Spálňa', area: 13.91, rect: [15.85, .4, 20.1, ZM0] },
+  { id: 'b6bed', name: 'Spálňa', area: 13.91, accent: 'n', rect: [15.85, .4, 20.1, ZM0] },
   { id: 'b6hall', name: 'Predsieň', area: 3.05, floor: 'tile', rect: [13.7, ZM1, 15.65, 5.6] },
   { id: 'b6liv', name: 'Obývačka s kuchyňou', area: 39.26, rects: [[15.765, ZM1, 20.1, Dp - E], [13.7, 5.715, 15.765, Dp - E]], lx: 17.4, lz: 8 },
 ];
@@ -110,6 +112,10 @@ const furn2 = [
   ['wardrobe', 14.6, 5.33, 2, { w: 1.6, d: .45 }],
   ['dining', 18.3, 5.45, 0, { n: 6 }], ['kitchen', 19.78, 8.6, 1, { w: 3.6, hob: -1.15, sink: -.1, fridge: 1.5, dark: 1 }],
   ['rug', 16.9, 8.3, 1, { w: 3.0, d: 2.4 }], ['sofa', 17.9, 8.3, 1, { w: 2.4 }], ['coffee', 16.8, 8.3, 1], ['armchair', 16.9, 6.55, 0], ['armchair', 16.9, 10.0, 2], ['tv', 13.95, 8.3, 3],
+  ['island', 2.55, 8.6, 3, { w: 1.8, d: .85, dark: 1, stools: 3 }], ['floorlamp', 4.25, 6.75, 0], ['art', 2.1, 3.94, 0, { w: 1.3, h: .8, k: 1 }], ['plant', .8, 3.35, 0, { s: .9 }], ['console', 7.2, 2.19, 0, { w: .8 }],
+  ['floorlamp', 9.95, 10.05, 0], ['art', 10.285, 8.6, 1, { w: 1.3, h: .7, k: 0 }], ['towel', 12.6, 7.43, 2, { w: .4 }],
+  ['island', 17.95, 8.6, 1, { w: 1.8, d: .85, dark: 1, stools: 3 }], ['floorlamp', 17.7, 6.8, 0], ['art', 18.3, 3.94, 0, { w: 1.3, h: .8, k: 2 }], ['plant', 19.7, 3.35, 0, { s: .9 }],
+  ['outdoor', 4.6, 11.55, 0, { n: 2 }], ['outdoor', 9.0, 11.55, 0, { n: 2 }], ['outdoor', 16.6, 11.55, 0, { n: 2 }],
   ['plant', 1.0, 11.75, 0, { s: .9 }], ['plant', 13.0, 11.75, 0, { s: .9 }], ['plant', 19.0, 11.75, 0, { s: .9 }],
 ];
 
@@ -169,6 +175,7 @@ export default {
     trees: [[-6, -1.2, 6, 1.2, 1], [-8, -2.4, 14, 1, 0], [27, -1.4, 7, 1.3, 1], [29, -2.4, 15, 1, 0], [-5, 0, -7, 1.1, 0], [8, 0, -9, 1.3, 1], [19, 0, -8, 1, 0], [30, 0, -5, 1.2, 1], [-12, -2.4, 34, 1.2, 0], [34, -2.4, 33, 1.1, 1], [12, -2.4, 36, 1.3, 0]],
     items: [
       ['car', 3.6, 13.3, 0, { c: 0 }, -2.4], ['car', 10.3, 13.3, 0, { c: 1 }, -2.4], ['car', 17.0, 13.4, 0, { c: 2 }, -2.4],
+      ['outdoor', 3.4, 14.4, 0, { n: 4 }, 0], ['outdoor', 10.2, 14.4, 0, { n: 4 }, 0], ['outdoor', 17.0, 14.4, 0, { n: 4 }, 0], ['planter', 1.2, 15.92, 2, { w: 1.8 }, 0], ['planter', 12.2, 15.92, 2, { w: 1.8 }, 0], ['planter', 15.0, 15.92, 2, { w: 1.8 }, 0],
       ['lounge', 3.4, 12.2, 0, {}, 0], ['plant', 6.3, 15.4, 0, { s: 1.2 }, 0], ['lounge', 10.2, 12.2, 0, {}, 0], ['plant', 7.5, 15.4, 0, { s: 1.1 }, 0], ['lounge', 17.0, 12.2, 0, {}, 0], ['plant', 19.9, 15.4, 0, { s: 1.2 }, 0],
     ],
   },
@@ -179,7 +186,7 @@ export default {
     { id: 'byt1-kuchyna', label: 'Kuchyňa', walk: 1, pos: [2.9, 0, 7.4], look: [6.0, 1.1, 4.5] },
     { id: 'byt1-spalna', label: 'Spálňa', room: 'b1bed', walk: 1, pos: [4.25, 0, 10.25], look: [6.1, .7, 8.0] },
     { id: 'byt1-kupelna', label: 'Kúpeľňa', room: 'b1bath', walk: 1, pos: [1.75, 0, 3.4], look: [.9, .8, .9] },
-    { id: 'terasa', label: 'Terasa', walk: 1, pos: [1.6, 0, 15.2], look: [8, 1.3, 11.5] },
+    { id: 'terasa', label: 'Terasa', walk: 1, pos: [.9, 0, 13.3], look: [9, 1.1, 13.6] },
     { id: 'schodisko', label: 'Schodisko', room: 'st1', walk: 1, pos: [11.0, 0, 1.2], look: [12.9, 1.2, 3.2] },
     { id: 'apartman4', label: 'Apartmán 4 · obývačka', room: 'b4liv', walk: 1, pos: [6.3, Y2, 10.1], look: [1.6, Y2 + 1.2, 5.2] },
     { id: 'apartman4-spalna', label: 'Spálňa', room: 'b4bed', walk: 1, pos: [4.9, Y2, 3.2], look: [1.8, Y2 + .8, 1.2] },
