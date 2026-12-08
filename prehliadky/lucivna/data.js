@@ -341,7 +341,7 @@ export default {
     { id: 'byt1izba', label: '1.NP · izba', room: 'r042', walk: 1, pos: [2.9, 0, -.5], look: [1.2, .8, -2.6] },
     { id: 'schodisko', label: 'Schodisko', room: 'n2st', walk: 1, pos: [27.0, FH, 6.6], look: [25.5, FH + .5, 2.2] },
     { id: 'byt2', label: '2.NP · obývačka juh', room: 'n2e1', walk: 1, pos: [15.9, FH, 8.0], look: [13.4, FH + 1.0, 11.6] },
-    { id: 'kuchyna2', label: '2.NP · kuchyňa', walk: 1, pos: [14.2, FH, 9.3], look: [18.2, FH + .9, 11.2] },
+    { id: 'kuchyna2', label: '2.NP · kuchyňa', walk: 1, pos: [14.9, FH, 10.9], look: [18.2, FH + .9, 11.3] },
     { id: 'izba2', label: '2.NP · izba', room: 'n2e2', walk: 1, pos: [12.1, FH, 11.4], look: [10.2, FH + .8, 8.3] },
     { id: 'kupelna2', label: '2.NP · kúpeľňa', room: 'n2e3', walk: 1, pos: [16.9, FH, 8.0], look: [18.3, FH + .5, 9.7] },
     { id: 'byt2s', label: '2.NP · byt s terasou', room: 'n2b1', walk: 1, pos: [12.8, FH, 4.4], look: [10.6, FH + 1.1, .2] },

@@ -175,7 +175,7 @@ export default {
   views: [
     { id: 'exterier', label: 'Exteriér', pos: [-9, 4.5, 31], look: [10, .6, 9] },
     { id: 'vstupy', label: 'Vstupy', pos: [29, 6, -15], look: [10, 1.5, 5] },
-    { id: 'byt1', label: 'Byt 1 · obývačka', room: 'b1liv', walk: 1, pos: [3.2, 0, 10.2], look: [3.4, 1.1, 4.4] },
+    { id: 'byt1', label: 'Byt 1 · obývačka', room: 'b1liv', walk: 1, pos: [2.0, 0, 10.4], look: [3.1, 1.1, 4.4] },
     { id: 'byt1-kuchyna', label: 'Kuchyňa', walk: 1, pos: [2.9, 0, 7.4], look: [6.0, 1.1, 4.5] },
     { id: 'byt1-spalna', label: 'Spálňa', room: 'b1bed', walk: 1, pos: [4.25, 0, 10.25], look: [6.1, .7, 8.0] },
     { id: 'byt1-kupelna', label: 'Kúpeľňa', room: 'b1bath', walk: 1, pos: [1.75, 0, 3.4], look: [.9, .8, .9] },
@@ -183,7 +183,7 @@ export default {
     { id: 'schodisko', label: 'Schodisko', room: 'st1', walk: 1, pos: [11.0, 0, 1.2], look: [12.9, 1.2, 3.2] },
     { id: 'apartman4', label: 'Apartmán 4 · obývačka', room: 'b4liv', walk: 1, pos: [6.3, Y2, 10.1], look: [1.6, Y2 + 1.2, 5.2] },
     { id: 'apartman4-spalna', label: 'Spálňa', room: 'b4bed', walk: 1, pos: [4.9, Y2, 3.2], look: [1.8, Y2 + .8, 1.2] },
-    { id: 'apartman5', label: 'Apartmán 5', room: 'b5liv', walk: 1, pos: [8.3, Y2, 10.25], look: [8.9, Y2 + 1.1, 4.6] },
+    { id: 'apartman5', label: 'Apartmán 5', room: 'b5liv', walk: 1, pos: [8.9, Y2, 10.3], look: [8.7, Y2 + 1.1, 4.6] },
     { id: 'apartman6', label: 'Apartmán 6', room: 'b6liv', walk: 1, pos: [14.2, Y2, 10.1], look: [19, Y2 + 1.2, 5.2] },
     { id: 'balkon', label: 'Balkón', walk: 1, pos: [1.2, Y2, 11.55], look: [14, Y2 + 1.2, 12.4] },
   ],

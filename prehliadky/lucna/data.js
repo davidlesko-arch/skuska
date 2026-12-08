@@ -60,7 +60,7 @@ const rooms1 = [
   ...[-6.6, -5.1, -3.35, -1.6].map((x, i) => ({ id: 'k' + i, name: 'Sklad', floor: 'concrete', rect: [x, 1.5, i ? x + 1.6 : -5.2, 3.6] })),
 ];
 const flatFurn = (l) => [ // spoločné zariadenie bytov 1.NP a 2.NP
-  ['bed', 2.65, 1.6, 0, { w: 1.8 }], ['wardrobe', 4.48, 2.2, 1, { w: 2.2 }], ['tv', .78, 3.2, 3, { w: 1.0 }],
+  ['bed', 2.65, 1.6, 0, { w: 1.8, art: false }], ['wardrobe', 4.48, 2.2, 1, { w: 2.2 }], ['tv', .78, 3.2, 3, { w: 1.0 }],
   ['bed', 1.6, 4.5, 3, { w: 1.0, d: 2.0 }], ['desk', 3.2, 5.6, 2], ['wardrobe', 4.48, 5.2, 1, { w: 1.2 }],
   ['sofa', 2.3, 8.95, 2, { w: 2.6 }], ['armchair', 4.1, 7.6, 1], ['coffee', 2.4, 7.7, 0], ['rug', 2.4, 7.8, 0, { w: 2.8 }], ['tv', 2.6, 6.32, 0, { w: 1.8 }],
   ['kitchen', 6.9, 9.2, 2, { w: 3.2 }], ['dining', 7.9, 7.2, 1, { n: 4 }], ['plant', 9.0, 6.4, 0, { s: .9 }],
@@ -194,7 +194,7 @@ export default {
       topBoxes: [[-7.2, .05, 2.4, 2.52, .85, 4.3, 'ceiling'], [-7.25, .05, 2.52, 2.72, .8, 4.35, 'oak'], [-7.2, 0, 2.72, 2.76, .85, 4.3, 'dark']] },
     { name: '2. NP', y: FH, h: HH, slabT: .35, outline: P, walls: walls2, rooms: rooms2, furniture: furn2, stairs: stairs2, voids: [VOID],
       extras: balcony.ex, glass: balcony.gl },
-    { name: 'Podkrovie', y: Y3, h: HA, slabT: .35, outline: P, walls: walls3, rooms: rooms3, furniture: furn3, voids: [VOID],
+    { name: 'Podkrovie', hang: false, y: Y3, h: HA, slabT: .35, outline: P, walls: walls3, rooms: rooms3, furniture: furn3, voids: [VOID],
       extras: [...balcony.ex, [7.96, 8.0, 0, 1.0, SN, SS, 'frame']], glass: balcony.gl,
       ceiling: [[T, 1.55, 6.67, Dp - 1.55], [6.67, WZ1, XI, Dp - 1.55]] },
   ],
@@ -223,7 +223,7 @@ export default {
     { id: 'kuchyna', label: '1.NP · kuchyňa', room: 'a2', walk: 1, pos: [5.7, 0, 6.5], look: [8.4, 1.0, 9.0] },
     { id: 'spalna', label: '1.NP · spálňa', room: 'a5', walk: 1, pos: [4.2, 0, 3.4], look: [2.2, .8, 1.0] },
     { id: 'detska', label: '1.NP · izba', room: 'a4', walk: 1, pos: [4.3, 0, 4.3], look: [1.2, .9, 5.3] },
-    { id: 'kupelna', label: '1.NP · kúpeľňa', room: 'a7', walk: 1, pos: [7.3, 0, 2.55], look: [6.5, .7, 1.5] },
+    { id: 'kupelna', label: '1.NP · kúpeľňa', room: 'a7', walk: 1, pos: [7.35, 0, 2.7], look: [6.3, 1.0, 1.2] },
     { id: 'schodisko', label: 'Schodisko', room: 's2', walk: 1, pos: [7.35, FH, 3.2], look: [10.6, FH + .9, 2.2] },
     { id: 'byt2', label: '2.NP · obývačka', room: 'b6', walk: 1, pos: [4.3, FH, 6.6], look: [1.6, FH + .9, 9.2] },
     { id: 'kuchyna2', label: '2.NP · kuchyňa', room: 'b5', walk: 1, pos: [5.7, FH, 6.5], look: [8.6, FH + 1.0, 8.6] },

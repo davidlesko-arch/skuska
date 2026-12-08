@@ -53,3 +53,7 @@ button{font-family:inherit;font-size:14px}
  #hint{font-size:12px;white-space:normal;text-align:center;width:calc(100vw - 190px);left:10px;transform:none;bottom:140px}
  #views{bottom:10px}
 }
+#modes .th{display:flex;align-items:center;gap:6px;min-height:34px;padding:7px 12px;font-size:13px}
+#modes .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.5);flex:0 0 auto}
+#modes .dot+.dot{margin-left:-9px;margin-right:2px}
+@media (max-width:700px){#modes .th{font-size:0;gap:0;padding:7px 9px;display:inline-flex}#modes{flex-direction:row;flex-wrap:wrap;max-width:60vw;justify-content:flex-end}}
