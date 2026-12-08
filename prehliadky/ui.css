@@ -1,0 +1,55 @@
+:root{--ink:#14181c;--glass:rgba(17,21,26,.74);--line:rgba(255,255,255,.13);--txt:#f3f1ec;--mut:#c4c0b7;--acc:#c8a24a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#cfd8de;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{display:block;touch-action:none}
+.panel{position:fixed;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;z-index:2}
+button{font-family:inherit;font-size:14px}
+#info{top:14px;left:14px;padding:14px 16px;max-width:330px}
+#brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+#title{font-size:20px;margin:4px 0 8px;font-weight:700;line-height:1.2}
+#bullets{list-style:none;margin:0;padding:0;font-size:13px;color:var(--mut);line-height:1.6}
+#bullets b{color:var(--txt);font-weight:600}
+#infoToggle{display:none;background:none;border:0;color:var(--acc);padding:4px 0;cursor:pointer}
+#contact{margin-top:10px;font-size:13px;line-height:1.5}
+#contact a{color:var(--acc);font-weight:700;text-decoration:none}
+#note{margin:10px 0 0;font-size:11px;line-height:1.4;color:#9d9a94}
+#views{left:50%;transform:translateX(-50%);bottom:14px;padding:6px;display:flex;gap:6px;max-width:calc(100vw - 28px);overflow-x:auto;scrollbar-width:none}
+#views::-webkit-scrollbar{display:none}
+#views button,#modes button,.act{flex:0 0 auto;border:0;background:transparent;color:var(--txt);padding:11px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:44px}
+#views button:hover,#modes button:hover{background:rgba(255,255,255,.08)}
+#views button.on,#modes button.on{background:#f3f1ec;color:var(--ink)}
+#actions{right:14px;top:14px;padding:6px;display:flex;gap:6px}
+#actions:has(.act[hidden]:only-child){display:none}
+.act.primary{background:var(--acc);color:#1a1408;font-weight:700}
+.act[hidden]{display:none}
+#modes{right:14px;top:14px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:160px}
+#actions:not(:has(.act[hidden]:only-child))~#modes{top:84px}
+#modes .lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:700;padding:6px 10px 2px}
+#modes button{text-align:left;min-height:40px;padding:10px 12px}
+#modes .sw{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#modes .sw i{width:30px;height:18px;border-radius:9px;background:rgba(255,255,255,.25);position:relative;flex:0 0 auto}
+#modes .sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+#modes .sw.on{background:transparent;color:var(--txt)}
+#modes .sw.on i{background:var(--acc)}
+#modes .sw.on i::after{left:14px}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:1}
+#labels button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:0;border-radius:999px;background:rgba(17,21,26,.84);color:#f3f1ec;padding:6px 11px;cursor:pointer;white-space:nowrap;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#labels button small{color:var(--acc);font-weight:700;margin-left:4px}
+#labels button:hover{background:var(--acc);color:#1a1408}
+#labels button:hover small{color:#1a1408}
+#hint{left:50%;transform:translateX(-50%);bottom:84px;padding:8px 14px;font-size:13px;color:var(--mut);white-space:nowrap;pointer-events:none;transition:opacity .4s}
+#loader{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#1b1f24;z-index:10;transition:opacity .5s;font-size:14px;color:var(--mut)}
+#loader b{color:var(--txt);font-size:18px}
+@media (max-width:700px){
+ #info{left:10px;top:10px;max-width:calc(100vw - 20px);padding:10px 12px}
+ #title{font-size:16px;margin:2px 0 4px}
+ #bullets,#contact,#note{display:none}
+ #info.open #bullets,#info.open #contact,#info.open #note{display:block}
+ #infoToggle{display:inline-block}
+ #modes{top:auto!important;bottom:76px;right:10px;min-width:0}
+ #modes .lbl{display:none}
+ #modes button{padding:8px 10px;font-size:12px;min-height:34px}
+ #actions{right:10px;top:auto;bottom:76px;left:10px;right:auto}
+ #hint{font-size:12px;white-space:normal;text-align:center;width:calc(100vw - 190px);left:10px;transform:none;bottom:140px}
+ #views{bottom:10px}
+}
