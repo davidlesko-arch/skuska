@@ -167,7 +167,7 @@ function buildWall(G, M, w, y0, H) {
   let cur = w.a0;
   for (const o of ops) {
     const kind = o.k || 'win';
-    const sill = o.sill ?? (kind === 'win' ? .9 : 0), head = o.head ?? (kind === 'door' || kind === 'entry' || kind === 'open' ? 2.05 : 2.45);
+    const sill = o.sill ?? (kind === 'win' ? .9 : 0), head = o.head ?? (kind === 'door' || kind === 'entry' || kind === 'open' || kind === 'garage' ? 2.05 : 2.45);
     if (o.a > cur) P(cur, o.a, yb, yb + h);
     if (sill > 0) P(o.a, o.a + o.w, yb, yb + sill);
     if (head < h) P(o.a, o.a + o.w, yb + head, yb + h);
@@ -194,6 +194,9 @@ function buildWall(G, M, w, y0, H) {
       const q0 = sw > 0 ? w.p + w.t : w.p - len, q1 = sw > 0 ? w.p + w.t + len : w.p;
       const hh = o.hinge === 1 ? [hinge - .04, hinge] : [hinge, hinge + .04];
       P(hh[0], hh[1], yb + .01, yb + head - .05, q0, q1, dm);
+    } else if (kind === 'garage') {
+      P(a0, a1, yb, yb + head, c - .03, c + .03, M.entry);
+      for (let i = 1; i < 5; i++) P(a0, a1, yb + head * i / 5 - .008, yb + head * i / 5 + .008, c - .035, c + .035, M.black);
     } else if (kind === 'entry') {
       const d0 = c - .04, d1 = c + .04;
       P(a0, a1, yb, yb + head, d0, d1, M.entry);
@@ -339,6 +342,9 @@ function build(D) {
     for (const b of F.glass || []) box(body, b[0], b[1], F.y + b[2], F.y + b[3], b[4], b[5], M[b[6] || 'glassRail'], { cast: false });
     // strop (len ak nad ním nie je ďalšie podlažie – inak ho tvorí doska vyššieho podlažia)
     if (F.ceiling) for (const q of F.ceiling) box(top, q[0], q[2], F.y + F.h, F.y + F.h + .05, q[1], q[3], M.ceiling, { cast: false });
+    if (F.roofSlab) slab(top, F.roofSlab.outline || outline, F.roofSlab.voids, F.roofSlab.y, F.roofSlab.t ?? .25, M[F.roofSlab.mat || 'ceiling'], { walk: !!F.roofSlab.walk });
+    for (const b of F.topBoxes || []) box(top, b[0], b[1], b[2], b[3], b[4], b[5], M[b[6]], b[7] || {});
+    for (const r of F.gables || []) gableRoof(top, M, r);
   });
   for (const b of D.base || []) A.box(G.base, b);
   for (const b of D.baseGlass || []) box(G.base, b[0], b[1], b[2], b[3], b[4], b[5], M[b[6] || 'glassRail'], { cast: false });
@@ -406,7 +412,7 @@ export function start(D) {
 
   function setCut(k) {
     S.cut = k;
-    G.floors.forEach((f, i) => { f.g.visible = !k || i < k; f.top.visible = !k; });
+    G.floors.forEach((f, i) => { f.g.visible = !k || i < k; f.top.visible = !k || i < k - 1; });
     G.roof.visible = !k;
     document.querySelectorAll('#modes [data-cut]').forEach(b => b.classList.toggle('on', +b.dataset.cut === k));
     labels();
@@ -514,3 +520,13 @@ export function start(D) {
 export const H = (x0, x1, z, t, ops, o = {}) => ({ ax: 'x', a0: x0, a1: x1, p: z, t, ops, ...o });   // stena pozdĺž osi x
 export const V = (z0, z1, x, t, ops, o = {}) => ({ ax: 'z', a0: z0, a1: z1, p: x, t, ops, ...o });   // stena pozdĺž osi z
 export const rectOutline = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+
+// atika / obvodový múrik po obryse (osovo rovnobežné hrany)
+export function parapet(outline, y0, y1, t, mat = 'facade', skip = []) {
+  const inside = (x, z) => { let c = false; for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) { const [xi, zi] = outline[i], [xj, zj] = outline[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
+  const out = [];
+  outline.forEach((a, i) => { if (skip.includes(i)) return; const b = outline[(i + 1) % outline.length];
+    if (a[1] === b[1]) { const s = inside((a[0] + b[0]) / 2, a[1] + .01) ? 1 : -1; out.push([Math.min(a[0], b[0]), Math.max(a[0], b[0]), y0, y1, Math.min(a[1], a[1] + s * t), Math.max(a[1], a[1] + s * t), mat]); }
+    else { const s = inside(a[0] + .01, (a[1] + b[1]) / 2) ? 1 : -1; out.push([Math.min(a[0], a[0] + s * t), Math.max(a[0], a[0] + s * t), y0, y1, Math.min(a[1], b[1]), Math.max(a[1], b[1]), mat]); } });
+  return out;
+}
