@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bytový dom Lúčna – 3D prehliadka</title>
+<meta name="claude:search" content="Interaktívna 3D prehliadka obnovy a prístavby rodinného domu na Lúčnej ulici v Prešove od LEFA Solutions. Tri trojizbové byty na troch podlažiach vrátane podkrovia, sedlová strecha, balkóny a schodisková prístavba. Návštevník sa prechádza po bytoch, prepína pohľady na exteriér a izby a pozerá zariadené pôdorysy podlaží zhora. Tmavé plávajúce panely nad 3D modelom, virtuálna prehliadka nehnuteľnosti, walkthrough.">
+<link rel="stylesheet" href="ui.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<div id="loader"><b>3D prehliadka</b><span>Načítavam model…</span></div>
+<div id="info" class="panel">
+  <div id="brand"></div>
+  <h1 id="title"></h1>
+  <button id="infoToggle" type="button">Viac info</button>
+  <ul id="bullets"></ul>
+  <div id="contact"></div>
+  <p id="note"></p>
+</div>
+<div id="actions" class="panel"><button class="act primary" id="vrBtn" type="button" hidden>Vstúpiť do VR</button></div>
+<div id="modes" class="panel" aria-label="Režim zobrazenia"><div class="lbl">Zobrazenie</div></div>
+<div id="labels"></div>
+<div id="views" class="panel" role="toolbar" aria-label="Pohľady"></div>
+<div id="hint" class="panel"></div>
+<script type="module">
+import { start } from './engine.js';
+import data from './data.js';
+window.__app = start(data);
+</script>
+</body>
+</html>

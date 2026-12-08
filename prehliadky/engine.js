@@ -302,6 +302,7 @@ function gableRoof(G, M, r) { // r: {x0,x1,z0,z1,y, pitch(°), ridge:'x'|'z', ov
     else { m.geometry = boxGeo(sl + .05, t, len); m.position.set(mid + s * half / 2, yEave + rise / 2 + t / 2, (along[0] + along[1]) / 2); m.rotation.z = -s * ang; }
     G.add(m);
   }
+  if (r.noGables) return { ridgeY: yEave + rise };
   // štíty
   const gh = (span[1] - span[0]) / 2 * tan;
   for (const a of (r.ridge === 'x' ? [r.x0, r.x1] : [r.z0, r.z1])) {
